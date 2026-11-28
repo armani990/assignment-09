@@ -12,7 +12,7 @@ Express API.
 -   **Client repository:** https://github.com/armani990/assignment-09
 -   **Server repository:**
     https://github.com/armani990/assignment-09-server
--   **Live website:** Not deployed yet
+-   **Live website:** https://pizzahub-flax.vercel.app
 
 ## Main Features
 
@@ -95,10 +95,9 @@ npm install
 Create a `.env.local` file in the project root:
 
 ``` env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:5000
-NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
-
 BETTER_AUTH_DB_URI=mongodb+srv://<username>:<password>@<cluster-url>/?retryWrites=true&w=majority
+
+BETTER_AUTH_SECRET=your_better_auth_secret
 
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
@@ -144,4 +143,3 @@ Open <http://localhost:3000>.
     processing.
 -   Admin access must be assigned securely; public registration is for
     customer and vendor accounts.
--   The live website link will be added after deployment.
