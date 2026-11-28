@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -49,7 +48,12 @@ export default function MenuItemDetailsPage() {
   const isLoggedIn = Boolean(session?.user);
 
   useEffect(() => {
-    if (!id || !API_URL) return;
+    if (sessionLoading || !id || !API_URL) return;
+
+    if (!session?.user) {
+      router.replace("/signin");
+      return;
+    }
 
     const fetchMenuItem = async () => {
       try {
@@ -76,7 +80,7 @@ export default function MenuItemDetailsPage() {
     };
 
     fetchMenuItem();
-  }, [id]);
+  }, [id, sessionLoading, session?.user, router]);
 
   const handlePlaceOrder = async (event) => {
     event.preventDefault();
@@ -137,7 +141,7 @@ export default function MenuItemDetailsPage() {
     }
   };
 
-  if (loading || sessionLoading) {
+  if (loading || sessionLoading || !session?.user) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <LoaderCircle className="h-8 w-8 animate-spin text-brand" />
