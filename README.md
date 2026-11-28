@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# PizzaHub --- Client
 
-## Getting Started
+PizzaHub is a pizza ordering platform where customers can browse menus
+and place orders, vendors can manage their menu and incoming orders, and
+admins can manage the platform.
 
-First, run the development server:
+The client is built with Next.js and communicates with a separate
+Express API.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Project Links
+
+-   **Client repository:** https://github.com/armani990/assignment-09
+-   **Server repository:**
+    https://github.com/armani990/assignment-09-server
+-   **Live website:** Not deployed yet
+
+## Main Features
+
+### Customer
+
+-   Create an account with email and password or Google.
+-   Browse approved menu items.
+-   Search by item name and filter by category or location.
+-   Sort menu items by price.
+-   View menu item and vendor details.
+-   Place an order with a delivery date, address, and optional message.
+-   View order history and track order status.
+-   Cancel an order while it is pending.
+-   Update profile information.
+
+### Vendor
+
+-   Create a vendor account and manage profile information.
+-   Add menu items with images uploaded to ImgBB.
+-   Edit, delete, and activate or deactivate owned menu items.
+-   View approval status for submitted items.
+-   Manage incoming orders by accepting or rejecting pending requests.
+-   Use the Free plan with up to three active menu items.
+-   Subscribe to Premium for unlimited active menu items, a Premium
+    badge, and priority placement in the featured menu.
+
+### Admin
+
+-   View dashboard statistics and recent orders.
+-   Search users by name or email and filter by role.
+-   Review, approve, reject, and delete menu items.
+-   View vendor subscription transactions.
+
+### Other
+
+-   Responsive layout for desktop and mobile.
+-   Dark and light themes.
+-   Page transitions and scroll animations.
+-   Separate dashboards for customers, vendors, and admins.
+
+## Tech Stack
+
+-   Next.js 16 (App Router)
+-   React 19
+-   JavaScript
+-   Tailwind CSS 4
+-   Better Auth
+-   MongoDB adapter for Better Auth
+-   Framer Motion
+-   Recharts
+-   Lucide React
+-   React Hot Toast
+-   ImgBB for menu image hosting
+
+## Run Locally
+
+### Requirements
+
+-   Node.js and npm
+-   MongoDB database access
+-   The PizzaHub server running locally
+-   Google OAuth credentials (only if you want to test Google sign-in)
+-   An ImgBB API key (for uploading menu images)
+
+### 1. Clone the repository
+
+``` bash
+git clone https://github.com/armani990/assignment-09.git
+cd assignment-09
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Install dependencies
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+``` bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Create the environment file
 
-## Learn More
+Create a `.env.local` file in the project root:
 
-To learn more about Next.js, take a look at the following resources:
+``` env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:5000
+NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+BETTER_AUTH_DB_URI=mongodb+srv://<username>:<password>@<cluster-url>/?retryWrites=true&w=majority
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
 
-## Deploy on Vercel
+NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Replace the example values with your own credentials. The MongoDB URI is
+used by Better Auth. Configure the Google OAuth redirect URI to match
+your local Better Auth setup.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`NEXT_PUBLIC_API_BASE_URL` should point to the running Express server.
+`NEXT_PUBLIC_BETTER_AUTH_URL` should point to this Next.js application.
+
+The ImgBB key is used by the browser for image uploads. Do not commit
+`.env.local` or any file containing real credentials.
+
+### 4. Start the development server
+
+Make sure the backend is running first. Then run:
+
+``` bash
+npm run dev
+```
+
+Open <http://localhost:3000>.
+
+## Available Scripts
+
+  Command           Description
+  ----------------- --------------------------------------
+  `npm run dev`     Start the Next.js development server
+  `npm run build`   Create a production build
+  `npm run start`   Start the production server
+  `npm run lint`    Run ESLint
+
+## Notes
+
+-   The customer order flow does not charge customers through Stripe. It
+    submits an order request.
+-   Stripe Checkout is used for vendor Premium subscriptions only.
+-   Premium access is confirmed by the backend after Stripe webhook
+    processing.
+-   Admin access must be assigned securely; public registration is for
+    customer and vendor accounts.
+-   The live website link will be added after deployment.
