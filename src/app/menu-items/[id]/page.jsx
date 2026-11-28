@@ -371,7 +371,6 @@ export default function MenuItemDetailsPage() {
                           setDeliveryDate(event.target.value)
                         }
                         required
-                        style={{ colorScheme: "dark" }}
                         className="w-full rounded-lg border border-border bg-background py-3 pl-11 pr-4 text-sm text-foreground outline-none transition-all placeholder:text-muted-foreground focus:border-brand focus:ring-2 focus:ring-brand [color-scheme:light] dark:[color-scheme:dark]"
                       />
                     </div>

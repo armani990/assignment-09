@@ -150,6 +150,17 @@ h6 {
   filter: brightness(0) invert(1);
 }
 
+/* Keep native date picker icon visible in both themes */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  cursor: pointer;
+  filter: invert(0);
+}
+
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

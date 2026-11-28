@@ -82,7 +82,10 @@ function formatDateTime(value) {
 
 function getOrderTimeline(order) {
     if (order.statusHistory?.length) {
-        return order.statusHistory;
+        return order.statusHistory.map((item) => ({
+            ...item,
+            updatedAt: item.updatedAt || item.timestamp || null,
+        }));
     }
 
     // Fallback for orders created before status history was added.
