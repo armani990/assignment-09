@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -33,7 +34,6 @@ const STATUS_STYLES = {
 function formatDate(date) {
     if (!date) return "Not available";
 
-    // Delivery date is stored as YYYY-MM-DD.
     if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
         const [year, month, day] = date.split("-");
 
@@ -61,7 +61,6 @@ function formatDate(date) {
     });
 }
 
-
 function formatDateTime(value) {
     if (!value) return "Time unavailable";
 
@@ -88,7 +87,6 @@ function getOrderTimeline(order) {
         }));
     }
 
-    // Fallback for orders created before status history was added.
     const history = [
         {
             status: "pending",
@@ -106,7 +104,6 @@ function getOrderTimeline(order) {
     return history;
 }
 
-
 function getVendorName(vendor) {
     return vendor?.businessName || vendor?.name || "PizzaHub Vendor";
 }
@@ -114,9 +111,10 @@ function getVendorName(vendor) {
 function StatusBadge({ status }) {
     return (
         <span
-            className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-bold capitalize ${STATUS_STYLES[status] ||
+            className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-bold capitalize ${
+                STATUS_STYLES[status] ||
                 "border-gray-500/30 bg-gray-500/15 text-gray-300"
-                }`}
+            }`}
         >
             {status || "unknown"}
         </span>
@@ -224,15 +222,37 @@ export default function CustomerOrdersPage() {
                 throw new Error(data.message || "Failed to cancel order");
             }
 
+            const cancelledAt =
+                data.cancelledAt || new Date().toISOString();
+
+            const updateCancelledOrder = (order) => {
+                if (order._id !== orderId) return order;
+
+                const cancelledEntry = {
+                    status: "cancelled",
+                    updatedAt: cancelledAt,
+                };
+
+                const existingHistory = order.statusHistory || [];
+
+                return {
+                    ...order,
+                    status: "cancelled",
+                    updatedAt: cancelledAt,
+                    statusHistory: [
+                        ...existingHistory,
+                        cancelledEntry,
+                    ],
+                };
+            };
+
             setOrders((previousOrders) =>
-                previousOrders.map((order) =>
-                    order._id === orderId ? { ...order, status: "cancelled" } : order
-                )
+                previousOrders.map(updateCancelledOrder)
             );
 
             setSelectedOrder((previousOrder) =>
-                previousOrder?._id === orderId
-                    ? { ...previousOrder, status: "cancelled" }
+                previousOrder
+                    ? updateCancelledOrder(previousOrder)
                     : previousOrder
             );
 
@@ -256,7 +276,9 @@ export default function CustomerOrdersPage() {
     if (!session?.user) {
         return (
             <div className="rounded-2xl border border-border bg-card p-8 text-center">
-                <h2 className="text-xl font-bold text-foreground">Please Sign In</h2>
+                <h2 className="text-xl font-bold text-foreground">
+                    Please Sign In
+                </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
                     Sign in to view your orders.
                 </p>
@@ -267,7 +289,9 @@ export default function CustomerOrdersPage() {
     if (session.user.role !== "customer") {
         return (
             <div className="rounded-2xl border border-border bg-card p-8 text-center">
-                <h2 className="text-xl font-bold text-foreground">Access Denied</h2>
+                <h2 className="text-xl font-bold text-foreground">
+                    Access Denied
+                </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
                     This page is only available to customers.
                 </p>
@@ -300,12 +324,13 @@ export default function CustomerOrdersPage() {
                         fetchOrders();
                     }}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-full border border-border text-foreground px-4 py-2.5 text-sm font-semibold  transition-colors hover:border-brand hover:text-brand disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-full border border-border text-foreground px-4 py-2.5 text-sm font-semibold transition-colors hover:border-brand hover:text-brand disabled:opacity-50"
                 >
                     <RefreshCw size={16} />
                     Refresh
                 </button>
             </div>
+
             {/* Order Success Message */}
             {orderSuccess && (
                 <div className="flex items-start gap-3 rounded-xl border border-green-500/30 bg-green-500/10 p-4">
@@ -317,7 +342,8 @@ export default function CustomerOrdersPage() {
                         </h2>
 
                         <p className="mt-1 text-sm text-green-400/90">
-                            Thank you for ordering with PizzaHub. Your order has been received and is waiting for vendor approval.
+                            Thank you for ordering with PizzaHub. Your order has
+                            been received and is waiting for vendor approval.
                         </p>
                     </div>
                 </div>
@@ -337,10 +363,11 @@ export default function CustomerOrdersPage() {
                 </div>
             )}
 
-
             {/* Order Summary */}
             <div className="rounded-2xl border border-border bg-card p-5">
-                <p className="text-sm font-medium text-muted-foreground">Total Orders</p>
+                <p className="text-sm font-medium text-muted-foreground">
+                    Total Orders
+                </p>
                 <p className="mt-1 text-3xl font-extrabold text-foreground">
                     {orders.length}
                 </p>
@@ -351,10 +378,13 @@ export default function CustomerOrdersPage() {
                 <div className="rounded-2xl border border-border bg-card px-6 py-16 text-center">
                     <ShoppingBag className="mx-auto h-12 w-12 text-muted-foreground" />
 
-                    <h2 className="mt-4 text-xl font-bold text-foreground">No Orders Yet</h2>
+                    <h2 className="mt-4 text-xl font-bold text-foreground">
+                        No Orders Yet
+                    </h2>
 
                     <p className="mt-2 text-sm text-muted-foreground">
-                        Your pizza orders will appear here after you place an order.
+                        Your pizza orders will appear here after you place an
+                        order.
                     </p>
                 </div>
             ) : (
@@ -373,7 +403,10 @@ export default function CustomerOrdersPage() {
                                         {image ? (
                                             <Image
                                                 src={image}
-                                                alt={order.item?.itemName || "Ordered pizza"}
+                                                alt={
+                                                    order.item?.itemName ||
+                                                    "Ordered pizza"
+                                                }
                                                 fill
                                                 unoptimized
                                                 sizes="(max-width: 640px) 100vw, 160px"
@@ -391,16 +424,22 @@ export default function CustomerOrdersPage() {
                                         <div className="flex flex-wrap items-start justify-between gap-3">
                                             <div>
                                                 <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-                                                    {order.item?.category || "Pizza Order"}
+                                                    {order.item?.category ||
+                                                        "Pizza Order"}
                                                 </p>
 
                                                 <h2 className="mt-1 text-xl font-bold text-foreground">
-                                                    {order.item?.itemName || "Item unavailable"}
+                                                    {order.item?.itemName ||
+                                                        "Item unavailable"}
                                                 </h2>
 
                                                 <p className="mt-1 font-bold text-brand">
                                                     {order.item?.price != null
-                                                        ? `৳${Number(order.item.price).toLocaleString("en-BD")}`
+                                                        ? `৳${Number(
+                                                              order.item.price
+                                                          ).toLocaleString(
+                                                              "en-BD"
+                                                          )}`
                                                         : "Price unavailable"}
                                                 </p>
                                             </div>
@@ -410,7 +449,10 @@ export default function CustomerOrdersPage() {
 
                                         <div className="mt-4 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
                                             <p className="flex min-w-0 items-center gap-2">
-                                                <Store size={16} className="shrink-0 text-brand" />
+                                                <Store
+                                                    size={16}
+                                                    className="shrink-0 text-brand"
+                                                />
                                                 <span className="truncate">
                                                     {getVendorName(order.vendor)}
                                                 </span>
@@ -421,16 +463,28 @@ export default function CustomerOrdersPage() {
                                                     size={16}
                                                     className="shrink-0 text-brand"
                                                 />
-                                                <span>Delivery: {formatDate(order.deliveryDate)}</span>
+                                                <span>
+                                                    Delivery:{" "}
+                                                    {formatDate(order.deliveryDate)}
+                                                </span>
                                             </p>
 
                                             <p className="flex items-center gap-2">
-                                                <Clock size={16} className="shrink-0 text-brand" />
-                                                <span>Requested: {formatDate(order.createdAt)}</span>
+                                                <Clock
+                                                    size={16}
+                                                    className="shrink-0 text-brand"
+                                                />
+                                                <span>
+                                                    Requested:{" "}
+                                                    {formatDate(order.createdAt)}
+                                                </span>
                                             </p>
 
                                             <p className="flex min-w-0 items-center gap-2">
-                                                <MapPin size={16} className="shrink-0 text-brand" />
+                                                <MapPin
+                                                    size={16}
+                                                    className="shrink-0 text-brand"
+                                                />
                                                 <span className="truncate">
                                                     {order.deliveryAddress}
                                                 </span>
@@ -460,19 +514,34 @@ export default function CustomerOrdersPage() {
 
                                                         <button
                                                             type="button"
-                                                            onClick={() => handleCancelOrder(order._id)}
-                                                            disabled={cancellingId === order._id}
+                                                            onClick={() =>
+                                                                handleCancelOrder(
+                                                                    order._id
+                                                                )
+                                                            }
+                                                            disabled={
+                                                                cancellingId ===
+                                                                order._id
+                                                            }
                                                             className="rounded-full bg-red-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-50"
                                                         >
-                                                            {cancellingId === order._id
+                                                            {cancellingId ===
+                                                            order._id
                                                                 ? "Cancelling..."
                                                                 : "Confirm"}
                                                         </button>
 
                                                         <button
                                                             type="button"
-                                                            onClick={() => setConfirmingOrderId(null)}
-                                                            disabled={cancellingId === order._id}
+                                                            onClick={() =>
+                                                                setConfirmingOrderId(
+                                                                    null
+                                                                )
+                                                            }
+                                                            disabled={
+                                                                cancellingId ===
+                                                                order._id
+                                                            }
                                                             className="rounded-full border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-brand hover:text-brand disabled:opacity-50"
                                                         >
                                                             Keep Order
@@ -481,7 +550,11 @@ export default function CustomerOrdersPage() {
                                                 ) : (
                                                     <button
                                                         type="button"
-                                                        onClick={() => setConfirmingOrderId(order._id)}
+                                                        onClick={() =>
+                                                            setConfirmingOrderId(
+                                                                order._id
+                                                            )
+                                                        }
                                                         className="inline-flex items-center gap-2 rounded-full border border-red-500/40 px-4 py-2.5 text-sm font-semibold text-red-400 transition hover:bg-red-500/10"
                                                     >
                                                         <Ban size={16} />
@@ -541,7 +614,10 @@ export default function CustomerOrdersPage() {
                                     <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl">
                                         <Image
                                             src={selectedOrder.item.images[0]}
-                                            alt={selectedOrder.item.itemName || "Ordered pizza"}
+                                            alt={
+                                                selectedOrder.item.itemName ||
+                                                "Ordered pizza"
+                                            }
                                             fill
                                             unoptimized
                                             sizes="80px"
@@ -552,7 +628,8 @@ export default function CustomerOrdersPage() {
 
                                 <div className="min-w-0">
                                     <h3 className="font-bold text-foreground">
-                                        {selectedOrder.item?.itemName || "Item unavailable"}
+                                        {selectedOrder.item?.itemName ||
+                                            "Item unavailable"}
                                     </h3>
 
                                     <p className="mt-1 text-sm text-muted-foreground">
@@ -561,7 +638,9 @@ export default function CustomerOrdersPage() {
 
                                     <p className="mt-1 font-bold text-brand">
                                         {selectedOrder.item?.price != null
-                                            ? `৳${Number(selectedOrder.item.price).toLocaleString("en-BD")}`
+                                            ? `৳${Number(
+                                                  selectedOrder.item.price
+                                              ).toLocaleString("en-BD")}`
                                             : "Price unavailable"}
                                     </p>
                                 </div>
@@ -570,7 +649,9 @@ export default function CustomerOrdersPage() {
                             {/* Details */}
                             <div className="space-y-4 rounded-xl bg-muted p-4 text-sm">
                                 <div className="flex items-center justify-between gap-3">
-                                    <span className="text-muted-foreground">Order Status</span>
+                                    <span className="text-muted-foreground">
+                                        Order Status
+                                    </span>
                                     <StatusBadge status={selectedOrder.status} />
                                 </div>
 
@@ -626,11 +707,11 @@ export default function CustomerOrdersPage() {
                                         Additional Message
                                     </p>
                                     <p className="mt-1 font-semibold text-foreground">
-                                        {selectedOrder.message || "No additional message"}
+                                        {selectedOrder.message ||
+                                            "No additional message"}
                                     </p>
                                 </div>
                             </div>
-
 
                             {/* Order Status Timeline */}
                             <div className="rounded-xl border border-border bg-muted p-4">
@@ -640,76 +721,88 @@ export default function CustomerOrdersPage() {
                                 </h3>
 
                                 <div className="space-y-0">
-                                    {getOrderTimeline(selectedOrder).map((item, index, history) => {
-                                        const isLast = index === history.length - 1;
+                                    {getOrderTimeline(selectedOrder).map(
+                                        (item, index, history) => {
+                                            const isLast =
+                                                index === history.length - 1;
 
-                                        return (
-                                            <div
-                                                key={`${item.status}-${index}`}
-                                                className="relative flex gap-3 pb-5 last:pb-0"
-                                            >
-                                                {/* Timeline Line */}
-                                                {!isLast && (
-                                                    <div className="absolute left-[9px] top-6 h-full w-0.5 bg-border" />
-                                                )}
-
-                                                {/* Status Icon */}
-                                                <div className="relative z-10 shrink-0">
-                                                    {isLast ? (
-                                                        <CheckCircle2
-                                                            size={20}
-                                                            className="text-brand"
-                                                        />
-                                                    ) : (
-                                                        <Circle
-                                                            size={20}
-                                                            className="text-green-500"
-                                                        />
+                                            return (
+                                                <div
+                                                    key={`${item.status}-${index}`}
+                                                    className="relative flex gap-3 pb-5 last:pb-0"
+                                                >
+                                                    {/* Timeline Line */}
+                                                    {!isLast && (
+                                                        <div className="absolute left-[9px] top-6 h-full w-0.5 bg-border" />
                                                     )}
-                                                </div>
 
-                                                {/* Status Information */}
-                                                <div className="min-w-0 flex-1">
-                                                    <p className="text-sm font-semibold capitalize text-foreground">
-                                                        {item.status}
-                                                        {isLast && (
-                                                            <span className="ml-2 text-xs font-medium text-brand">
-                                                                Current
-                                                            </span>
+                                                    {/* Status Icon */}
+                                                    <div className="relative z-10 shrink-0">
+                                                        {isLast ? (
+                                                            <CheckCircle2
+                                                                size={20}
+                                                                className="text-brand"
+                                                            />
+                                                        ) : (
+                                                            <Circle
+                                                                size={20}
+                                                                className="text-green-500"
+                                                            />
                                                         )}
-                                                    </p>
+                                                    </div>
 
-                                                    <p className="mt-1 text-xs text-muted-foreground">
-                                                        {formatDateTime(item.updatedAt)}
-                                                    </p>
+                                                    {/* Status Information */}
+                                                    <div className="min-w-0 flex-1">
+                                                        <p className="text-sm font-semibold capitalize text-foreground">
+                                                            {item.status}
 
-                                                    <p className="mt-1 text-xs text-muted-foreground">
-                                                        {item.status === "pending" &&
-                                                            "Your order has been placed."}
+                                                            {isLast && (
+                                                                <span className="ml-2 text-xs font-medium text-brand">
+                                                                    Current
+                                                                </span>
+                                                            )}
+                                                        </p>
 
-                                                        {item.status === "accepted" &&
-                                                            "The vendor accepted your order."}
+                                                        <p className="mt-1 text-xs text-muted-foreground">
+                                                            {formatDateTime(
+                                                                item.updatedAt
+                                                            )}
+                                                        </p>
 
-                                                        {item.status === "rejected" &&
-                                                            "The vendor rejected your order."}
+                                                        <p className="mt-1 text-xs text-muted-foreground">
+                                                            {item.status ===
+                                                                "pending" &&
+                                                                "Your order has been placed."}
 
-                                                        {item.status === "cancelled" &&
-                                                            "You cancelled this order."}
-                                                    </p>
+                                                            {item.status ===
+                                                                "accepted" &&
+                                                                "The vendor accepted your order."}
+
+                                                            {item.status ===
+                                                                "rejected" &&
+                                                                "The vendor rejected your order."}
+
+                                                            {item.status ===
+                                                                "cancelled" &&
+                                                                "You cancelled this order."}
+                                                        </p>
+                                                    </div>
                                                 </div>
-                                            </div>
-                                        );
-                                    })}
+                                            );
+                                        }
+                                    )}
                                 </div>
                             </div>
-
 
                             {/* Status Notices */}
                             {selectedOrder.status === "pending" && (
                                 <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-400">
-                                    <PackageCheck className="mr-2 inline-block" size={17} />
-                                    Your order is waiting for vendor approval. You can cancel it
-                                    while it is pending.
+                                    <PackageCheck
+                                        className="mr-2 inline-block"
+                                        size={17}
+                                    />
+                                    Your order is waiting for vendor approval.
+                                    You can cancel it while it is pending.
                                 </div>
                             )}
 
