@@ -25,6 +25,53 @@ function PizzaMark() {
   );
 }
 
+function SocialIcon({ name }) {
+  const commonProps = {
+    viewBox: "0 0 24 24",
+    className: "size-[17px]",
+    fill: "currentColor",
+    "aria-hidden": true,
+  };
+
+  if (name === "Facebook") {
+    return (
+      <svg {...commonProps}>
+        <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z" />
+      </svg>
+    );
+  }
+
+  if (name === "Instagram") {
+    return (
+      <svg {...commonProps} fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+
+  if (name === "X (Twitter)") {
+    return (
+      <svg {...commonProps}>
+        <path d="M18.9 3H22l-6.8 7.8L23.2 21h-6.3L12 14.9 5.5 21H2.4l7.3-8.4L1.9 3h6.5l4.5 6 6-6Zm-1.1 16h1.7L7.3 4.9H5.5L17.8 19Z" />
+      </svg>
+    );
+  }
+
+  if (name === "GitHub") {
+    return (
+      <svg {...commonProps}>
+        <path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.3.7 1 .7 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z" />
+      </svg>
+    );
+  }
+
+  return null;
+}
+
+const socialIcons = ["Facebook", "Instagram", "X (Twitter)", "GitHub"];
+
 export default function Footer() {
   const pathname = usePathname();
 
@@ -83,6 +130,27 @@ export default function Footer() {
                   </motion.span>
                 </Link>
               </motion.div>
+
+              {/* Social Icons */}
+              <div className="mt-7">
+                <h3 className="text-sm font-semibold">Follow Us</h3>
+
+                <div className="mt-3 flex items-center gap-3">
+                  {socialIcons.map((name) => (
+                    <motion.span
+                      key={name}
+                      title={name}
+                      aria-label={name}
+                      whileHover={{ y: -4, scale: 1.12 }}
+                      whileTap={{ scale: 0.92 }}
+                      transition={{ duration: 0.2 }}
+                      className="flex size-9 items-center justify-center rounded-full border border-border text-nav-muted transition-colors duration-200 hover:border-brand hover:bg-brand hover:text-white"
+                    >
+                      <SocialIcon name={name} />
+                    </motion.span>
+                  ))}
+                </div>
+              </div>
             </div>
           </StaggerItem>
 
@@ -154,7 +222,6 @@ export default function Footer() {
         <Reveal>
           <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-center text-xs text-nav-muted sm:flex-row sm:items-center sm:justify-between sm:text-left">
             <p>© {new Date().getFullYear()} PizzaHub. All rights reserved.</p>
-
             <p>Made for pizza lovers.</p>
           </div>
         </Reveal>
