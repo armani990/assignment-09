@@ -1,8 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { toast } from "react-hot-toast";
 import { authClient, useSession } from "@/lib/auth-client";
 
@@ -166,7 +168,15 @@ export default function SignupForm() {
 
   return (
     <main className="flex flex-1 items-center justify-center px-5 py-20">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 28, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: 0.65,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center"
+      >
         <div className="mx-auto mb-6 flex size-12 items-center justify-center rounded-full bg-brand">
           <svg
             viewBox="0 0 24 24"
@@ -315,7 +325,7 @@ export default function SignupForm() {
             </Link>
           </p>
         </form>
-      </div>
+      </motion.div>
     </main>
   );
 }

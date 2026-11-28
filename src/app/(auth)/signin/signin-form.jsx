@@ -1,8 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { toast } from "react-hot-toast";
 import { authClient, useSession } from "@/lib/auth-client";
 
@@ -54,7 +56,6 @@ export default function SignInForm() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Redirect authenticated users to Home.
   // Redirect authenticated users to their dashboard.
   useEffect(() => {
     if (!isPending && session?.user) {
@@ -120,7 +121,15 @@ export default function SignInForm() {
 
   return (
     <main className="flex flex-1 items-center justify-center px-5 py-20">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 28, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{
+          duration: 0.65,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center"
+      >
         <div className="mx-auto mb-6 flex size-12 items-center justify-center rounded-full bg-brand">
           <svg
             viewBox="0 0 24 24"
@@ -186,7 +195,7 @@ export default function SignInForm() {
             type="button"
             onClick={handleGoogleSignin}
             disabled={loading}
-           className="flex w-full items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-[15px] font-semibold text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-[15px] font-semibold text-foreground transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
           >
             <svg
               viewBox="0 0 24 24"
@@ -218,7 +227,7 @@ export default function SignInForm() {
             </Link>
           </p>
         </form>
-      </div>
+      </motion.div>
     </main>
   );
 }
