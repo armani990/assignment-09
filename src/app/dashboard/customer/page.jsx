@@ -12,6 +12,11 @@ import {
 } from "lucide-react";
 import { authClient, useSession } from "@/lib/auth-client";
 import { toast } from "react-hot-toast";
+import {
+    Reveal,
+    StaggerContainer,
+    StaggerItem,
+} from "@/components/scroll-reveal";
 
 const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -105,70 +110,73 @@ export default function CustomerOverviewPage() {
     return (
         <section className="space-y-8">
             {/* Page Heading */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h1 className="text-2xl font-extrabold text-card-foreground sm:text-3xl">
-                        Customer Overview
-                    </h1>
-                    <p className="mt-2 text-sm text-nav-muted">
-                        Track your orders and check their current status.
-                    </p>
-                </div>
+            <Reveal>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h1 className="text-2xl font-extrabold text-card-foreground sm:text-3xl">
+                            Customer Overview
+                        </h1>
+                        <p className="mt-2 text-sm text-nav-muted">
+                            Track your orders and check their current status.
+                        </p>
+                    </div>
 
-                <button
-                    type="button"
-                    onClick={fetchOrders}
-                    disabled={loading}
-                    className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-card-foreground transition hover:border-brand hover:text-brand disabled:opacity-50"
-                >
-                    <RefreshCw size={16} />
-                    Refresh
-                </button>
-            </div>
+                    <button
+                        type="button"
+                        onClick={fetchOrders}
+                        disabled={loading}
+                        className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-card-foreground transition hover:border-brand hover:text-brand disabled:opacity-50"
+                    >
+                        <RefreshCw size={16} />
+                        Refresh
+                    </button>
+                </div>
+            </Reveal>
 
             {/* Order Statistics */}
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            <StaggerContainer className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
                 {stats.map((stat) => {
                     const Icon = stat.icon;
 
                     return (
-                        <div
-                            key={stat.label}
-                            className="rounded-2xl border border-border bg-card p-5 transition hover:border-brand/40"
-                        >
-                            <div className="flex items-center justify-between gap-3">
-                                <div>
-                                    <p className="text-sm font-medium text-nav-muted">
-                                        {stat.label}
-                                    </p>
+                        <StaggerItem key={stat.label}>
+                            <div className="rounded-2xl border border-border bg-card p-5 transition hover:border-brand/40 hover:-translate-y-1">
+                                <div className="flex items-center justify-between gap-3">
+                                    <div>
+                                        <p className="text-sm font-medium text-nav-muted">
+                                            {stat.label}
+                                        </p>
 
-                                    <p className="mt-3 text-3xl font-extrabold text-card-foreground">
-                                        {stat.count}
-                                    </p>
-                                </div>
+                                        <p className="mt-3 text-3xl font-extrabold text-card-foreground">
+                                            {stat.count}
+                                        </p>
+                                    </div>
 
-                                <div
-                                    className={`flex h-12 w-12 items-center justify-center rounded-xl ${stat.background} ${stat.color}`}
-                                >
-                                    <Icon size={24} />
+                                    <div
+                                        className={`flex h-12 w-12 items-center justify-center rounded-xl ${stat.background} ${stat.color}`}
+                                    >
+                                        <Icon size={24} />
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </StaggerItem>
                     );
                 })}
-            </div>
+            </StaggerContainer>
 
             {/* Welcome Section */}
-            <div className="rounded-2xl border border-border bg-card p-6">
-                <h2 className="text-xl font-bold text-card-foreground">
-                    Welcome to Your Dashboard!
-                </h2>
+            <Reveal delay={0.15}>
+                <div className="rounded-2xl border border-border bg-card p-6 transition hover:border-brand/30">
+                    <h2 className="text-xl font-bold text-card-foreground">
+                        Welcome to Your Dashboard!
+                    </h2>
 
-                <p className="mt-2 text-sm leading-6 text-nav-muted">
-                    You can track all your pizza orders from here.
-                    Visit My Orders to view order details and manage your pending orders.
-                </p>
-            </div>
+                    <p className="mt-2 text-sm leading-6 text-nav-muted">
+                        You can track all your pizza orders from here.
+                        Visit My Orders to view order details and manage your pending orders.
+                    </p>
+                </div>
+            </Reveal>
         </section>
     );
 }
