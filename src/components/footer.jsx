@@ -1,7 +1,15 @@
+
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/scroll-reveal";
 
 function PizzaMark() {
   return (
@@ -29,101 +37,127 @@ export default function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-nav text-nav-foreground">
       <div className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <StaggerContainer className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
-          <div className="lg:col-span-2">
-            <Link
-              href="/"
-              aria-label="PizzaHub home"
-              className="inline-flex items-center gap-2.5"
-            >
-              <span className="flex size-9 items-center justify-center rounded-[10px] bg-brand">
-                <PizzaMark />
-              </span>
+          <StaggerItem>
+            <div className="lg:col-span-2">
+              <Link
+                href="/"
+                aria-label="PizzaHub home"
+                className="inline-flex items-center gap-2.5"
+              >
+                <motion.span
+                  whileHover={{ rotate: -8, scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  className="flex size-9 items-center justify-center rounded-[10px] bg-brand"
+                >
+                  <PizzaMark />
+                </motion.span>
 
-              <span className="font-heading flex items-baseline gap-1 text-2xl font-bold tracking-tight">
-                <span>Pizza</span>
-                <span className="text-brand">Hub</span>
-              </span>
-            </Link>
+                <span className="font-heading flex items-baseline gap-1 text-2xl font-bold tracking-tight">
+                  <span>Pizza</span>
+                  <span className="text-brand">Hub</span>
+                </span>
+              </Link>
 
-            <p className="mt-5 max-w-sm text-sm leading-7 text-nav-muted">
-              Your favorite pizza, made fresh and delivered to your door.
-              Explore our menu and find your next favorite slice.
-            </p>
+              <p className="mt-5 max-w-sm text-sm leading-7 text-nav-muted">
+                Your favorite pizza, made fresh and delivered to your door.
+                Explore our menu and find your next favorite slice.
+              </p>
 
-            <Link
-              href="/menu"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-strong"
-            >
-              Explore Menu
-              <ArrowUpRight className="size-4" />
-            </Link>
-          </div>
+              <motion.div
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                className="mt-6 inline-block"
+              >
+                <Link
+                  href="/menu"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-strong"
+                >
+                  Explore Menu
+                  <motion.span
+                    whileHover={{ x: 3, y: -3 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <ArrowUpRight className="size-4" />
+                  </motion.span>
+                </Link>
+              </motion.div>
+            </div>
+          </StaggerItem>
 
           {/* Explore */}
-          <div>
-            <h3 className="font-heading text-base font-bold">Explore</h3>
+          <StaggerItem>
+            <div>
+              <h3 className="font-heading text-base font-bold">Explore</h3>
 
-            <ul className="mt-5 space-y-3 text-sm text-nav-muted">
-              <li>
-                <Link href="/" className="transition-colors hover:text-brand">
-                  Home
-                </Link>
-              </li>
+              <ul className="mt-5 space-y-3 text-sm text-nav-muted">
+                <li>
+                  <Link
+                    href="/"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-brand"
+                  >
+                    Home
+                  </Link>
+                </li>
 
-              <li>
-                <Link
-                  href="/menu"
-                  className="transition-colors hover:text-brand"
-                >
-                  Browse Menu
-                </Link>
-              </li>
-            </ul>
-          </div>
+                <li>
+                  <Link
+                    href="/menu"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-brand"
+                  >
+                    Browse Menu
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </StaggerItem>
 
           {/* Account */}
-          <div>
-            <h3 className="font-heading text-base font-bold">Your Account</h3>
+          <StaggerItem>
+            <div>
+              <h3 className="font-heading text-base font-bold">Your Account</h3>
 
-            <ul className="mt-5 space-y-3 text-sm text-nav-muted">
-              <li>
-                <Link
-                  href="/signin"
-                  className="transition-colors hover:text-brand"
-                >
-                  Sign In
-                </Link>
-              </li>
+              <ul className="mt-5 space-y-3 text-sm text-nav-muted">
+                <li>
+                  <Link
+                    href="/signin"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-brand"
+                  >
+                    Sign In
+                  </Link>
+                </li>
 
-              <li>
-                <Link
-                  href="/signup"
-                  className="transition-colors hover:text-brand"
-                >
-                  Create Account
-                </Link>
-              </li>
+                <li>
+                  <Link
+                    href="/signup"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-brand"
+                  >
+                    Create Account
+                  </Link>
+                </li>
 
-              <li>
-                <Link
-                  href="/menu"
-                  className="transition-colors hover:text-brand"
-                >
-                  Order Pizza
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
+                <li>
+                  <Link
+                    href="/menu"
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-brand"
+                  >
+                    Order Pizza
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </StaggerItem>
+        </StaggerContainer>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-center text-xs text-nav-muted sm:flex-row sm:items-center sm:justify-between sm:text-left">
-          <p>© {new Date().getFullYear()} PizzaHub. All rights reserved.</p>
+        <Reveal>
+          <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-center text-xs text-nav-muted sm:flex-row sm:items-center sm:justify-between sm:text-left">
+            <p>© {new Date().getFullYear()} PizzaHub. All rights reserved.</p>
 
-          <p>Made for pizza lovers.</p>
-        </div>
+            <p>Made for pizza lovers.</p>
+          </div>
+        </Reveal>
       </div>
     </footer>
   );
